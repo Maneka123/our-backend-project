@@ -1,0 +1,12 @@
+<header>
+    <h2><a href="/">Our wonderful app</a></h2>
+    <nav>
+      <% if(user){%>
+        <!--if user is logged in-->
+          <a href="/create-post">Create Post</a>
+          <a href="/logout">Log Out</a>
+      <% }else { %>
+          <a href="/login">Login</a></nav>
+        <% }%>
+      
+  </header>  

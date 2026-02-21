@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('includes/head') %>
+<body>
+ 
+    <%- include('includes/header') %>
+    <nav>
+      <% if(user){%>
+        <!--if user is logged in-->
+          <a href="/create-post">Create Post</a>
+          <a href="/logout">Log Out</a>
+      <% }else { %>
+          <a href="/login">Login</a></nav>
+        <% }%>
+      
+  </header>  
+
+  <main>
+  <h4>Hello <%= user.username %></h4>
+
+  <% if (posts.length === 0) { %>
+    <p>You have no posts yet.</p>
+  <% } else { %>
+    <ul>
+      <% posts.forEach(post => { %>
+        <li>
+          <a href="/post/<%= post.id %>"><%= post.title %></a> —
+          <%= new Date(post.createdDate).toLocaleDateString() %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</main>
+<%- include('includes/footer') %>
+</body>
+</html>
